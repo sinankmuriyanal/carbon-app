@@ -10,6 +10,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Auth pages** — Login, Signup, Forgot Password, Reset Password, Verify Email (full functional UI)
+- **Auth server actions** — `signIn`, `signUp`, `signOut`, `forgotPassword`, `resetPassword` via Supabase Auth
+- **Auth callback route** — `/auth/callback` exchanges code for session (email verification flow)
+- **Dashboard layout** — persistent sidebar + sticky header, mobile drawer nav (fully responsive)
+- **Sidebar** — active-state highlighting, all dashboard nav links, logo
+- **Header** — subscription tier badge, user avatar dropdown (company name, email, sign out)
+- **Mobile nav** — slide-in drawer with backdrop for < lg viewports
+- **UI component library** — Button, Input, Label, Card, Select, Separator, Avatar, DropdownMenu, Badge (Radix UI + CVA)
+- **Design tokens** — CSS variables for green primary colour, sidebar, card, muted, destructive states (Tailwind v4 compatible)
+- **`src/lib/utils.ts`** — `cn()` helper (clsx + tailwind-merge)
+- **`next.config.ts`** — Turbopack root set to silence workspace root warning
+
+### Changed
+- `src/middleware.ts` → `src/proxy.ts` and export renamed to `proxy` (Next.js 16 convention)
+- `globals.css` — full HSL CSS variable design token system replacing minimal scaffold defaults
+- Stripe API version updated to `2026-03-25.dahlia`
+
+### Added
 - Project Bible (CLAUDE.md) — full architecture, schema, user journeys, admin journeys, feature list, UK-specific challenges, delivery milestones. Updated with Git/GitHub workflow and changelog policy (v1.1)
 - CHANGELOG.md initialised with Keep a Changelog format
 - .gitignore for Next.js / Node.js project
